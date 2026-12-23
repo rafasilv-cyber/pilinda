@@ -1,7 +1,7 @@
 import { initCounter } from './counter.js';
 import { initPlayer } from './player.js';
 import { initAlbum } from './album.js';
-import { initGallery } from './gallery.js';
+import { initGallery } from './gallery.js?v=2';
 import { initScenes, initGift } from './animations.js';
 
 import { initTree } from './natal.js';

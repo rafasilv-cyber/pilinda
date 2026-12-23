@@ -87,8 +87,21 @@ $faixa = static function (string $class, string $titulo, string $subtitulo, stri
   <div class="filters"><button class="btn" data-filter="" aria-pressed="true">Todas</button>
   <?php foreach (array_keys($c['galeria']) as $cat): ?><button class="btn" data-filter="<?= V::e($cat) ?>" aria-pressed="false"><?= V::e($cat) ?></button><?php endforeach ?></div>
   <div class="grid">
-  <?php foreach ($c['galeria'] as $cat => $fotos) foreach ($fotos as $f): ?>
-    <button data-cat="<?= V::e($cat) ?>"><?= V::foto($f, 'framed') ?></button>
+  <?php
+  $galeriaUnica = [];
+  foreach ($c['galeria'] as $cat => $fotos) {
+      foreach ($fotos as $foto) {
+          $src = $foto['src'];
+          if (!isset($galeriaUnica[$src])) {
+              $galeriaUnica[$src] = ['foto' => $foto, 'categorias' => []];
+          }
+          if (!in_array($cat, $galeriaUnica[$src]['categorias'], true)) {
+              $galeriaUnica[$src]['categorias'][] = $cat;
+          }
+      }
+  }
+  foreach ($galeriaUnica as $item): ?>
+    <button data-cat="<?= V::e(implode('|', $item['categorias'])) ?>"><?= V::foto($item['foto'], 'framed') ?></button>
   <?php endforeach ?>
   </div>
   <dialog data-lightbox><img alt=""><p></p><button class="btn" data-step="-1">Anterior</button><button class="btn" data-close>Fechar</button><button class="btn" data-step="1">Próxima</button></dialog>

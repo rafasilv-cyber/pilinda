@@ -17,7 +17,10 @@ export function initGallery(section) {
   const filters = section.querySelectorAll('[data-filter]');
   filters.forEach(f => f.addEventListener('click', () => {
     filters.forEach(o => o.setAttribute('aria-pressed', o === f));
-    items.forEach(i => { i.hidden = !!f.dataset.filter && i.dataset.cat !== f.dataset.filter; });
+    items.forEach(i => {
+      const categorias = (i.dataset.cat || '').split('|');
+      i.hidden = !!f.dataset.filter && !categorias.includes(f.dataset.filter);
+    });
     window.ScrollTrigger?.refresh();
   }));
   box.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(index + Number(b.dataset.step))));

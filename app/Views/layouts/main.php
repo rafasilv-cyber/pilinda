@@ -14,7 +14,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="<?= V::asset('js/main.js') ?>"></script>
+<?php $mainJs = dirname(__DIR__, 3) . '/public/assets/js/main.js'; ?>
+<script type="module" src="<?= V::asset('js/main.js') ?>?v=<?= is_file($mainJs) ? filemtime($mainJs) : time() ?>"></script>
 </head>
 <body class="locked"><?= $slot ?></body>
 </html>
