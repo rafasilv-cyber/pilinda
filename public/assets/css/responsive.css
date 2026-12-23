@@ -1,0 +1,189 @@
+section {
+  padding-inline: max(
+    1.25rem,
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  overflow-x: clip;
+}
+body.locked {
+  height: 100svh;
+}
+.opening {
+  overflow: auto;
+  justify-content: safe center;
+  gap: clamp(1rem, 3.5svh, 2.2rem);
+  padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+.envelope {
+  width: min(320px, 82vw, 52svh);
+  flex: none;
+  margin-top: 3rem;
+}
+.open .env-letter {
+  transform: translateY(-38%);
+}
+.page {
+  container-type: size;
+}
+.page > div {
+  font-size: clamp(14px, min(5.4cqw, 3.4cqh), 20px);
+  gap: 0.8em;
+  padding: 1.1em;
+}
+.page h3 {
+  font-size: 1.65em;
+}
+.page li {
+  font-size: 1.1em;
+  padding: 0.35em 0;
+}
+.page .foto figcaption {
+  font-size: 1em;
+}
+.page .photos .foto {
+  width: min(58cqw, 34cqh);
+}
+.page.polaroids .photos .foto {
+  width: min(42cqw, 32cqh);
+}
+.page.momentos .photos .foto {
+  width: min(34cqw, 20cqh);
+}
+.dedicatoria p {
+  font-size: 1.9em;
+}
+.page.carta p {
+  font-size: 1.25em;
+  line-height: 1.7em;
+  background: repeating-linear-gradient(
+    transparent 0 calc(1.7em - 1px),
+    #d69aa566 0 1.7em
+  );
+}
+.page.carta .script {
+  font: 1.9em var(--script);
+  background: none;
+}
+.book-nav {
+  gap: 0.75rem;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(130px, 45%), 1fr));
+}
+.grid button {
+  padding: 0;
+}
+.grid .foto {
+  transition: transform 0.3s;
+}
+.grid button:active .foto {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .grid button:hover .foto {
+    transform: rotate(-2deg) scale(1.03);
+  }
+}
+.player-body {
+  width: min(150px, 36vw);
+}
+.eq b {
+  height: 16px;
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+}
+@keyframes eq {
+  to {
+    transform: scaleY(1);
+  }
+}
+dialog {
+  max-height: 100dvh;
+  overflow: auto;
+}
+dialog img {
+  max-height: calc(100dvh - 12rem);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.scene .foto {
+  width: min(360px, 78vw, 56svh);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .opening {
+    gap: 0.6rem;
+  }
+  .opening h1 {
+    font-size: 1.5rem;
+  }
+  .envelope {
+    width: min(240px, 50svh);
+  }
+  .book-cover {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 0.4rem 1.5rem;
+    align-items: center;
+  }
+  .book-cover .foto {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    width: 100%;
+    max-width: 220px;
+    margin: auto;
+  }
+  .scene {
+    flex-wrap: nowrap;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  .scene .foto {
+    width: min(34vw, 62svh);
+    flex: none;
+  }
+}
+dialog .btn {
+  padding: 0.6rem 0.75rem;
+}
+.player.min .eq {
+  display: none;
+}
+@media (max-width: 599px), (max-height: 500px) {
+  .player {
+    top: calc(0.5rem + env(safe-area-inset-top));
+    bottom: auto;
+  }
+  .cover {
+    padding-top: 4.5rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .opening h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .christmas-divider {
+    grid-template-columns: auto minmax(18px, 1fr) minmax(130px, auto) minmax(18px, 1fr) auto;
+    gap: 0.35rem;
+    min-height: 92px;
+    padding-inline: 0.75rem;
+  }
+  .divider-copy {
+    min-width: 130px;
+  }
+  .divider-copy strong {
+    font-size: 1.05rem;
+  }
+  .divider-copy small {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+  }
+  .divider-line {
+    min-width: 18px;
+  }
+}
