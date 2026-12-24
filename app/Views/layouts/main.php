@@ -4,18 +4,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a1e">
 <title><?= V::e($c['capa']['titulo'] . ' | ' . $c['nome']) ?></title>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<?php foreach (['base', 'components', 'pages', 'responsive', 'natal'] as $css):
-  $cssFile = dirname(__DIR__, 3) . "/public/assets/css/$css.css";
-  $cssVersion = is_file($cssFile) ? filemtime($cssFile) : time();
-?><link rel="stylesheet" href="<?= V::asset("css/$css.css") ?>?v=<?= $cssVersion ?>"><?php endforeach ?>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<?php $mainJs = dirname(__DIR__, 3) . '/public/assets/js/main.js'; ?>
-<script type="module" src="<?= V::asset('js/main.js') ?>?v=<?= is_file($mainJs) ? filemtime($mainJs) : time() ?>"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238e1f2f'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23d8b45a'/%3E%3C/svg%3E">
+<link rel="preload" href="<?= V::e(V::$base) ?>/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<?php foreach (['base', 'components', 'opening', 'tree', 'cover', 'album', 'film', 'counter', 'gallery', 'surprise', 'dock'] as $css): ?>
+<link rel="stylesheet" href="<?= V::asset("css/$css.css") ?>">
+<?php endforeach ?>
+<?php foreach (['gsap.min', 'ScrollTrigger.min', 'page-flip.browser'] as $lib): ?>
+<script defer src="<?= V::asset("vendor/$lib.js") ?>"></script>
+<?php endforeach ?>
+<script type="importmap"><?= V::importMap() ?></script>
+<script type="module" src="<?= V::asset('js/main.js') ?>"></script>
 </head>
 <body class="locked"><?= $slot ?></body>
 </html>

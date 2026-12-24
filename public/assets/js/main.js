@@ -1,43 +1,38 @@
-import { initCounter } from './counter.js';
-import { initPlayer } from './player.js';
-import { initAlbum } from './album.js';
-import { initGallery } from './gallery.js?v=2';
-import { initScenes, initGift } from './animations.js';
+import { $ } from './core/env.js';
+import { audio } from './audio/manager.js';
+import { initPlayer } from './audio/player.js';
+import { initAtmosphere } from './effects/atmosphere.js';
+import { initTilt } from './effects/tilt.js';
+import { initTree } from './interactions/tree.js';
+import { initAlbum } from './interactions/album.js';
+import { initCounter } from './interactions/counter.js';
+import { initGallery } from './interactions/gallery.js';
+import { initChapters } from './interactions/chapters.js';
+import { initOpening } from './animations/opening.js';
+import { revealTree } from './animations/tree.js';
+import { initScenes, countUp } from './animations/scenes.js';
+import { initSurprise } from './animations/surprise.js';
 
-import { initTree } from './natal.js';
-import { initSfx } from './sfx.js';
-
-const $ = s => document.querySelector(s);
-const sfx = initSfx();
-window.appSfx = sfx;
-const startMusic = initPlayer($('[data-player]'));
+const tree = $('[data-tree-section]');
+initOpening(initPlayer($('[data-player]')), () => revealTree(tree));
+initAtmosphere();
+initTree(tree);
 initAlbum($('[data-book]'));
-initCounter($('[data-counter]'));
+initCounter($('[data-counter]'), $('.dial'), countUp);
 initGallery($('.gallery'));
+initSurprise($('[data-gift]'), $('[data-letter]'));
 initScenes();
-initTree($('.tree-section'), sfx);
-initGift($('[data-gift]'), $('[data-letter]'));
-window.lucide?.createIcons();
+initTilt();
+initChapters();
 
+// Som padrão de toque. data-sfx troca o som; "none" indica que o módulo já cuida dele.
 document.addEventListener('click', event => {
-  const control = event.target.closest('.btn, [data-toggle], [data-min]');
-  if (!control || control.matches('[data-open]') || control.closest('.tree-section')) return;
-  sfx.ui();
+  const control = event.target.closest('button, a[href]');
+  if (!control || control.dataset.sfx === 'none') return;
+  audio.play(control.dataset.sfx || 'clique');
 });
 
-$('[data-open]').addEventListener('click', e => {
-  e.currentTarget.disabled = true;
-  sfx.open();
-  startMusic();
-  $('[data-opening]').classList.add('open');
-  const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1900;
-  setTimeout(() => {
-    $('[data-opening]').classList.add('gone');
-    $('main').inert = false;
-    document.body.classList.remove('locked');
-    document.documentElement.classList.remove('site-locked');
-    document.documentElement.classList.add('site-scroll');
-    window.dispatchEvent(new Event('tree:reveal'));
-    if (window.gsap && wait) gsap.from('.book-cover > *', { opacity: 0, y: 22, stagger: 0.12, duration: 0.8, clearProps: 'all' });
-  }, wait);
-}, { once: true });
+// Os efeitos só começam a baixar depois que a página está pronta.
+const idle = window.requestIdleCallback ?? (fn => setTimeout(fn, 600));
+if (document.readyState === 'complete') idle(() => audio.preload());
+else addEventListener('load', () => idle(() => audio.preload()), { once: true });

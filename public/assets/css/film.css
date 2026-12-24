@@ -1,0 +1,75 @@
+.retro { padding: 0; background: var(--film); color: var(--cream); }
+.film-title { position: relative; isolation: isolate; display: grid; place-content: center; justify-items: center; gap: 1rem; min-height: 62svh; padding: 3rem 1.25rem; overflow: hidden; }
+.film-title h2 { font-size: clamp(3rem, 2rem + 6vw, 6.5rem); font-weight: 500; }
+.projector { -webkit-mask: linear-gradient(#000 35%, transparent 88%); mask: linear-gradient(#000 35%, transparent 88%); position: absolute; z-index: -1; left: 50%; top: -12%; width: 150vmin; height: 120%; translate: -50% 0; background: conic-gradient(from 156deg at 50% 0, transparent, #ffe9bd4d 24deg, transparent 48deg); animation: flicker 4.3s steps(1) infinite; }
+@keyframes flicker { 0%, 100% { opacity: 0.9; } 7% { opacity: 0.72; } 9% { opacity: 0.95; } 43% { opacity: 0.8; } 45% { opacity: 1; } 78% { opacity: 0.76; } 80% { opacity: 0.92; } }
+
+/* Sem animação (ou sem JS): cenas empilhadas */
+.scene { position: relative; min-height: 85svh; display: flex; flex-wrap: wrap; place-content: center; align-items: center; gap: 1.8rem clamp(2.5rem, 7vw, 7rem); padding: 3rem 1.25rem; text-align: center; overflow: hidden; }
+.scene-bg { position: absolute; inset: -8%; background: center / cover; opacity: 0.5; }
+.scene-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #120a0d66, #120a0df2 78%); }
+.scene-photo { position: relative; flex: none; }
+
+.scene-photo .foto-img { box-shadow: 0 0 0 1px #ffffff2e, 0 30px 60px -20px #000; }
+.scene-photo img { aspect-ratio: 4/5; }
+.scene-photo .foto-img { width: min(76vw, 40svh); }
+.scene-photo figcaption { color: #e8d9c4; font-size: 1.05rem; padding-top: 0.7rem; max-width: min(76vw, 40svh); margin: auto; }
+.scene-copy { position: relative; max-width: 30rem; }
+.scene-copy h3 { font-size: clamp(2rem, 1.5rem + 2.6vw, 3.9rem); font-weight: 500; line-height: 1.04; }
+.scene-copy p { font: italic 500 clamp(1.25rem, 1.1rem + 0.7vw, 1.7rem)/1.4 var(--serif); color: var(--gold-soft); margin-top: 0.8rem; }
+.film-grain, .film-reel { display: none; }
+
+@media (min-width: 800px) and (min-height: 480px), (orientation: landscape) and (max-height: 600px) {
+  .scene { flex-wrap: nowrap; }
+  .scene-photo .foto-img, .scene-photo figcaption { width: min(38vw, 56svh); max-width: none; }
+  .scene-copy { flex: 0 1 30rem; text-align: left; }
+  .scene:nth-of-type(even) { flex-direction: row-reverse; }
+}
+
+/* Modo cinema: a rolagem troca as cenas num palco fixo */
+.film.cine { height: calc(var(--n) * 78svh + 100svh); }
+.cine .film-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cine .film-stage::before, .cine .film-stage::after { /* barras de cinema */
+  content: ""; position: absolute; left: 0; right: 0; z-index: 4; height: clamp(18px, 4.5svh, 52px); background: #050203; transition: transform 1.2s var(--in-out);
+}
+.cine .film-stage::before { top: 0; transform: translateY(-100%); }
+.cine .film-stage::after { bottom: 0; transform: translateY(100%); }
+.cine.running .film-stage::before, .cine.running .film-stage::after { transform: none; }
+.cine .film-grain { display: block; position: absolute; inset: -100px; z-index: 3; pointer-events: none; background: var(--tx-grain); opacity: 0.9; animation: grain 0.9s steps(1) infinite; }
+@keyframes grain { 0% { transform: none; } 20% { transform: translate(-40px, 30px); } 40% { transform: translate(35px, -50px); } 60% { transform: translate(-60px, -20px); } 80% { transform: translate(20px, 60px); } }
+
+.cine .scene { position: absolute; inset: 0; min-height: 0; padding: clamp(1.5rem, 6svh, 4rem) 1.25rem clamp(3rem, 9svh, 5rem); visibility: hidden; transition: visibility 0s 1s; }
+.cine .scene.on { visibility: visible; z-index: 2; transition-delay: 0s; }
+.cine .scene-bg { opacity: 0; transform: scale(1.15); transition: opacity 1s, transform 6s var(--out); }
+.cine .on .scene-bg { opacity: 0.62; transform: none; }
+.cine .foto-img { transition: clip-path 1.25s var(--in-out), transform 1.4s var(--out), opacity 0.8s; }
+.cine .scene-photo img { transform: scale(1.05) translateY(var(--drift, 0)); transition: scale 2.6s var(--out); scale: 1.18; }
+.cine .on .scene-photo img { scale: 1; }
+.cine .scene-photo figcaption { opacity: 0; transition: opacity 0.5s; }
+.cine .on .scene-photo figcaption { opacity: 1; transition: opacity 1s 0.9s; }
+.cine .scene-copy .w > span { transform: translateY(115%) rotate(5deg); transition: transform 0.55s var(--in-out); }
+.cine .on .scene-copy .w > span { transform: none; transition: transform 1.1s calc(0.35s + var(--wi) * 0.06s) var(--out); }
+.cine .past .scene-copy .w > span { transform: translateY(-115%); }
+.cine .scene-copy p { opacity: 0; transform: translateY(18px); transition: opacity 0.4s, transform 0.5s; }
+.cine .on .scene-copy p { opacity: 1; transform: none; transition: opacity 1.1s 0.85s, transform 1.2s 0.85s var(--out); }
+/* cada cena revela a foto de um jeito */
+.cine .scene:nth-of-type(4n + 1) .foto-img { clip-path: circle(0% at 50% 45%); }
+.cine .scene:nth-of-type(4n + 2) .foto-img { clip-path: inset(0 0 0 100%); }
+.cine .scene:nth-of-type(4n + 3) .foto-img { clip-path: inset(100% 0 0 0); }
+.cine .scene:nth-of-type(4n) .foto-img { clip-path: inset(0 50%); }
+.cine .scene:nth-of-type(n).on .foto-img { clip-path: inset(0); }
+.cine .scene:nth-of-type(4n + 1).on .foto-img { clip-path: circle(90% at 50% 45%); }
+.cine .scene.past .foto-img { transform: scale(1.12); opacity: 0; }
+
+.cine .film-reel { display: flex; position: absolute; z-index: 5; left: 50%; bottom: clamp(18px, 4.5svh, 52px); translate: -50% 0; width: min(440px, 88vw); }
+.film-reel button { flex: 1; height: 40px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
+.film-reel i { display: block; height: 3px; border-radius: 3px; background: linear-gradient(var(--gold-soft), var(--gold-soft)) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, #ffffff40; transition: transform var(--mid) var(--out); }
+.film-reel button[aria-current] i { transform: scaleY(1.7); }
+@media (hover: hover) { .film-reel button:hover i { transform: scaleY(2.4); } }
+/* Celulares baixinhos: a foto cede espaço ao texto */
+@media (orientation: portrait) and (max-height: 640px) {
+  .cine .scene { gap: 1rem; padding-block: 3.2rem 4rem; }
+  .scene-photo .foto-img, .scene-photo figcaption { width: min(64vw, 30svh); max-width: none; }
+}
+/* Celular deitado: a foto fica à esquerda, longe do player */
+@media (orientation: landscape) and (max-height: 500px) { .scene:nth-of-type(even) { flex-direction: row; } }

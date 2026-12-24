@@ -1,0 +1,104 @@
+.tree-section {
+  isolation: isolate; min-height: 100svh; overflow: hidden; color: var(--cream); text-align: center;
+  padding-block: max(4.8rem, env(safe-area-inset-top)) 4rem;
+  background: radial-gradient(90% 60% at 50% 38%, #2f6078, #17394c 45%, var(--night) 100%);
+}
+.sky, .sky i { position: absolute; inset: 0; pointer-events: none; }
+.sky { z-index: -3; }
+.stars {
+  background:
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 130px 20px, #ffeec2, transparent),
+    radial-gradient(2px 2px at 210px 140px, #fff, transparent), radial-gradient(1px 1px at 280px 90px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 210px, #dff3ff, transparent), radial-gradient(1px 1px at 330px 250px, #fff, transparent);
+  background-size: 370px 290px;
+  -webkit-mask: linear-gradient(#000 40%, transparent 75%); mask: linear-gradient(#000 40%, transparent 75%);
+  animation: bulbs 4s ease-in-out infinite alternate;
+}
+.stars.far { background-size: 230px 190px; opacity: 0.55; animation-delay: -4s; }
+.sky .moon { inset: 2.4% auto auto 7%; width: clamp(48px, 8vw, 100px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf2, #f1e6c6 60%, #d8caa4); box-shadow: 0 0 40px #fff3cf73, 0 0 140px 40px #cfe6ee2b; }
+.hills { position: absolute; left: -4%; bottom: 0; width: 108%; height: clamp(230px, 38%, 360px); z-index: -2; }
+
+.tree-kicker { color: var(--gold-soft); font: italic 500 1.25rem/1.3 var(--serif); }
+.tree-copy h2 { font-size: clamp(2.5rem, 1.7rem + 3.9vw, 5rem); font-weight: 500; margin: 0.35rem 0 0.8rem; text-shadow: 0 4px 30px #04121c; }
+.tree-intro { color: #dcebee; }
+.tree-progress { display: grid; justify-items: center; gap: 0.5rem; min-height: 2.6rem; margin-top: 0.6rem; color: var(--gold-soft); }
+.tree-progress i { width: 180px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold-soft), var(--gold)) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, #ffffff26; transition: background-size 0.8s var(--out); opacity: 0; }
+.tree-progress.on i { opacity: 1; }
+
+.tree { position: relative; width: min(500px, 96%, 74svh); margin: 1.6rem auto 0; container-type: inline-size; }
+.tree-halo { position: absolute; z-index: -1; inset: 2% -22% 12%; background: radial-gradient(closest-side, #ffe9a838, #ffe0901a 50%, transparent); animation: breathe 5s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: 0.7; } }
+.tree button { position: relative; border: 0; padding: 0; background: none; cursor: pointer; }
+
+.star-wrap { position: relative; z-index: 3; width: 20cqw; margin: 0 auto -8.5cqw; }
+.star { display: block; width: 100%; aspect-ratio: 1; transition: scale var(--mid) var(--spring); }
+.star svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 7px #ffe08a) drop-shadow(0 6px 8px #0005); animation: star-sway 6s ease-in-out infinite; }
+@keyframes star-sway { 50% { transform: rotate(5deg) scale(1.05); } }
+.star-glow { position: absolute; inset: -120%; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff6cf 4%, #ffe28a73 14%, #ffd76a1f 42%, transparent 70%); animation: breathe 3.4s ease-in-out infinite; }
+.star-glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(#fff2bf66 0 2.5deg, transparent 4deg 26deg, #fff2bf40 27deg 28deg, transparent 30deg 45deg);
+  -webkit-mask: radial-gradient(closest-side, #000 12%, transparent 82%); mask: radial-gradient(closest-side, #000 12%, transparent 82%);
+  animation: turn 60s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+
+.crown { position: relative; aspect-ratio: 4/5; }
+.crown-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: bulbs 2.2s ease-in-out infinite alternate; }
+.lights.wire { animation: none; fill: none; stroke: #06150f; stroke-width: 1.6; }
+.lights:nth-of-type(3) { animation-delay: -1.1s; animation-duration: 2.9s; }
+.lights:nth-of-type(4) { animation-delay: -2s; animation-duration: 3.6s; }
+.tier { position: relative; height: 25%; display: flex; justify-content: center; align-items: flex-end; gap: 3.6cqw; padding-bottom: 3.4cqw; }
+
+.tree .ball { width: 16.8cqw; aspect-ratio: 1; border-radius: 50%; transition: scale var(--mid) var(--spring); }
+.glass { position: absolute; inset: 0; border-radius: 50%; transform-origin: 50% -16%; animation: sway 5s calc(var(--i) * -0.83s) ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -3.2deg; } to { rotate: 3.2deg; } }
+.glass img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.glass::before { /* argola e tampinha */
+  content: ""; position: absolute; left: calc(50% - 2cqw); top: -3cqw; width: 4cqw; height: 3.6cqw; border-radius: 1cqw 1cqw 0 0;
+  background: linear-gradient(90deg, #8a6420, #f7e3a6 45%, #a67c2b); box-shadow: 0 -1.3cqw 0 -1.1cqw #f7e3a6;
+}
+.glass::after { /* vidro: aro, reflexo e sombra interna */
+  content: ""; position: absolute; inset: -0.6cqw; border-radius: 50%;
+  background: radial-gradient(38% 26% at 34% 20%, #ffffffd9, #fff0), radial-gradient(60% 30% at 60% 96%, #ffe9a866, #fff0);
+  box-shadow: inset 0 0 0 0.7cqw #e2c069, inset 0 0 0 0.95cqw #7d5a1f99, inset -1.2cqw -2cqw 3.4cqw #0a0508b0, 0 2.4cqw 3.4cqw -0.8cqw #000c, 0 0 2.4cqw #ffe9a840;
+  transition: box-shadow var(--mid);
+}
+.ball.seen .glass::after { box-shadow: inset 0 0 0 0.8cqw #fff0bd, inset -1.2cqw -2cqw 3.4cqw #0a050880, 0 2.4cqw 3.4cqw -0.8cqw #000c, 0 0 5cqw #ffd76ab8; }
+.tree button:active { scale: 0.93; }
+@media (hover: hover) {
+  .tree .ball:hover, .tree .star:hover { scale: 1.13; z-index: 4; }
+  .present:hover .present-lid { transform: translateY(-14%) rotate(-5deg); }
+}
+
+.trunk { width: 11%; height: 9cqw; margin: -3cqw auto 0; position: relative; z-index: -1; background: linear-gradient(90deg, #2b170e, #7c4f2c 42%, #34190f); }
+.trunk::after { content: ""; position: absolute; left: 50%; bottom: -5cqw; width: 88cqw; height: 13cqw; translate: -50% 0; z-index: -1; background: radial-gradient(closest-side, #0b1d28a6, transparent); }
+.presents { display: flex; justify-content: center; align-items: flex-end; gap: 5cqw; margin-top: -5cqw; position: relative; }
+.present { --paper-a: #b32c3e; --paper-b: #7a1322; width: 21cqw; transition: scale var(--mid) var(--spring); }
+.present:nth-child(2) { --paper-a: #f6ecd9; --paper-b: #cdb48c; width: 24cqw; --ribbon: linear-gradient(90deg, #7a1322, #c13a4d 45%, #8e1f2f); }
+.present:nth-child(3) { --paper-a: #2f7a56; --paper-b: #154030; }
+.present-box, .present-lid { display: block; position: relative; }
+.present-box { height: 15cqw; margin: 0 4%; border-radius: 0 0 0.6cqw 0.6cqw;
+  background: var(--ribbon, linear-gradient(90deg, #a67c2b, #f7e3a6 45%, #c0953a)) center / 15% 100% no-repeat, linear-gradient(100deg, #fff2, transparent 40%, #0004), radial-gradient(circle, #ffffff2e 0 1px, transparent 1.5px) 0 0/11px 11px, linear-gradient(var(--paper-a), var(--paper-b));
+  box-shadow: inset 0 1.6cqw 1.6cqw -1cqw #0009, 0 3cqw 3cqw -1.4cqw #0a1823cc; }
+.present-lid { z-index: 1; height: 5cqw; border-radius: 0.6cqw; transform-origin: 0 100%; transition: transform var(--mid) var(--spring);
+  background: var(--ribbon, linear-gradient(90deg, #a67c2b, #f7e3a6 45%, #c0953a)) center / 14% 100% no-repeat, linear-gradient(#fff3, transparent 50%, #0002), var(--paper-a); box-shadow: 0 0.6cqw 1cqw -0.2cqw #0008; }
+.present-lid .bow { position: absolute; left: 50%; bottom: 72%; width: 66%; translate: -50% 0; }
+.present:nth-child(2) .bow { filter: hue-rotate(-52deg) saturate(1.7) brightness(0.7); }
+.present.seen .present-lid { transform: translateY(-14%) rotate(-5deg); }
+
+.tree-section.complete .tree-halo { animation-duration: 1.8s; background: radial-gradient(closest-side, #ffe9a870, #ffe0902e 50%, transparent); }
+.tree-section.complete .lights:not(.wire) { animation-duration: 0.9s; }
+.tree-section.complete .star { animation: call 1.6s ease-in-out infinite; }
+.tree-section.star-seen .star { animation: none; }
+@keyframes call { 50% { scale: 1.16; } }
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .tree-section { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding: 3.5rem max(5vw, calc(50vw - 640px)) 3rem; }
+  .tree-copy { text-align: left; grid-area: 1 / 2; }
+  .tree-copy h2 { text-align: left; font-size: clamp(3rem, 1rem + 4.2vw, 5.4rem); }
+  .tree-progress { justify-items: start; }
+  .tree-intro { font-size: 1.2rem; }
+  .tree { grid-area: 1 / 1; width: min(580px, 100%, 60svh); margin-top: 0; }
+  .sky .moon { inset: 10% 8% auto auto; }
+}

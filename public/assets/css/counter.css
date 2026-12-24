@@ -1,0 +1,22 @@
+.counter {
+  isolation: isolate; overflow: hidden; display: grid; align-content: center; min-height: min(92svh, 820px); text-align: center;
+  background: radial-gradient(52% 58% at 50% 52%, #fff7e6, transparent), var(--tx-paper), #e6d5bf;
+}
+.dial { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(118vw, 780px); translate: -50% -50%; overflow: visible; fill: none; stroke: #8a642066; }
+.dial circle { stroke-width: 0.6; }
+.dial path { stroke-width: 1.1; stroke-linecap: round; transition: stroke 0.5s, stroke-width 0.5s; }
+.dial path.lit { stroke: var(--wine); stroke-width: 2; }
+.counter .section-head { margin-bottom: clamp(1.4rem, 4vw, 2.6rem); }
+.counter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 2.4rem) 0; width: min(620px, 100%); margin: auto; }
+.counter-grid > div { position: relative; color: var(--brown); font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem); }
+.counter-grid > div:not(:nth-child(3n))::after { content: ""; position: absolute; right: 0; top: 18%; bottom: 14%; width: 1px; background: linear-gradient(transparent, #a67c2b99, transparent); }
+.counter-grid b { display: flex; justify-content: center; font: 500 clamp(3.9rem, 2.4rem + 7.5vw, 7.4rem)/0.95 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: var(--wine); }
+.counter-grid > div:nth-child(n + 4) b { font-size: clamp(2.4rem, 1.7rem + 3.4vw, 3.9rem); color: var(--gold-ink); }
+.digit { position: relative; display: inline-block; overflow: clip; padding-block: 0.06em; }
+.digit i { display: block; font-style: normal; }
+.digit i + i { position: absolute; inset: 0.06em 0 auto; }
+.digit.roll i:first-child { animation: digit-in 0.7s var(--out); }
+.digit.roll i + i { animation: digit-out 0.5s var(--in-out) both; }
+@keyframes digit-in { from { transform: translateY(105%); } }
+@keyframes digit-out { to { transform: translateY(-110%); opacity: 0; } }
+@media (max-width: 599px) { .counter { min-height: 76svh; } }
